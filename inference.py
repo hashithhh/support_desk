@@ -19,12 +19,12 @@ def _emit(line: str) -> None:
 def _build_client() -> OpenAI | None:
     api_base_url = os.getenv("API_BASE_URL")
     model_name = os.getenv("MODEL_NAME")
-    hf_token = os.getenv("HF_TOKEN")
+    api_key = os.getenv("API_KEY") or os.getenv("HF_TOKEN")
 
-    if not (api_base_url and model_name and hf_token):
+    if not (api_base_url and model_name and api_key):
         return None
 
-    return OpenAI(base_url=api_base_url, api_key=hf_token)
+    return OpenAI(base_url=api_base_url, api_key=api_key)
 
 
 def _choose_action_with_llm(

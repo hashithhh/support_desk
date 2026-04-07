@@ -110,9 +110,9 @@ For hackathon validator compatibility, define these environment variables for `i
 
 - `API_BASE_URL`
 - `MODEL_NAME`
-- `HF_TOKEN`
+- `API_KEY`
 
-The inference runner initializes an OpenAI-compatible client from those variables when they are present. If they are absent or the call fails, it safely falls back to the deterministic baseline policy while still emitting the required structured `[START]`, `[STEP]`, and `[END]` stdout blocks.
+The inference runner initializes an OpenAI-compatible client from those variables when they are present. For backward compatibility it also accepts `HF_TOKEN`, but validator runs should use `API_KEY`. If the variables are absent or the call fails, it safely falls back to the deterministic baseline policy while still emitting the required structured `[START]`, `[STEP]`, and `[END]` stdout blocks.
 
 ## Hugging Face Spaces deployment
 
