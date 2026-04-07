@@ -104,6 +104,16 @@ python baseline.py
 
 It executes the built-in heuristic policy against all 3 tasks and prints reproducible scores.
 
+## Validator inference configuration
+
+For hackathon validator compatibility, define these environment variables for `inference.py`:
+
+- `API_BASE_URL`
+- `MODEL_NAME`
+- `HF_TOKEN`
+
+The inference runner initializes an OpenAI-compatible client from those variables when they are present. If they are absent or the call fails, it safely falls back to the deterministic baseline policy while still emitting the required structured `[START]`, `[STEP]`, and `[END]` stdout blocks.
+
 ## Hugging Face Spaces deployment
 
 This repository includes a Dockerfile that launches the environment with Uvicorn on port `7860`, which is suitable for Spaces container deployment.
