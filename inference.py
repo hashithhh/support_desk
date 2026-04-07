@@ -18,10 +18,9 @@ def _emit(line: str) -> None:
 
 def _build_client() -> OpenAI | None:
     api_base_url = os.getenv("API_BASE_URL")
-    model_name = os.getenv("MODEL_NAME")
     api_key = os.getenv("API_KEY") or os.getenv("HF_TOKEN")
 
-    if not (api_base_url and model_name and api_key):
+    if not (api_base_url and api_key):
         return None
 
     return OpenAI(base_url=api_base_url, api_key=api_key)
@@ -77,7 +76,7 @@ Observation:
 def main() -> None:
     manager = SupportDeskEnvManager()
     client = _build_client()
-    model_name = os.getenv("MODEL_NAME")
+    model_name = os.getenv("MODEL_NAME", "openai/gpt-4.1-mini")
 
     for task_id in TASKS:
         reset_response = manager.reset(task_id)

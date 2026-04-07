@@ -114,6 +114,8 @@ For hackathon validator compatibility, define these environment variables for `i
 
 The inference runner initializes an OpenAI-compatible client from those variables when they are present. For backward compatibility it also accepts `HF_TOKEN`, but validator runs should use `API_KEY`. If the variables are absent or the call fails, it safely falls back to the deterministic baseline policy while still emitting the required structured `[START]`, `[STEP]`, and `[END]` stdout blocks.
 
+`MODEL_NAME` is optional at runtime; if it is not provided, `inference.py` defaults to `openai/gpt-4.1-mini` so validator runs still make at least one request through the injected LiteLLM proxy.
+
 ## Hugging Face Spaces deployment
 
 This repository includes a Dockerfile that launches the environment with Uvicorn on port `7860`, which is suitable for Spaces container deployment.
