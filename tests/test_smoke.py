@@ -27,7 +27,7 @@ class SupportDeskSmokeTest(unittest.TestCase):
             },
         )
         self.assertEqual(step_response.status_code, 200)
-        self.assertEqual(step_response.json()["reward"], 0.05)
+        self.assertEqual(step_response.json()["reward"], 0.04)
 
         grade_response = self.client.post("/grader", json={"episode_id": episode_id})
         self.assertEqual(grade_response.status_code, 200)

@@ -34,6 +34,10 @@ def _keyword_group_covered(reply: str, group: list[str]) -> bool:
     return any(keyword.lower() in lowered for keyword in group)
 
 
+def _strict_score(value: float) -> float:
+    return round(min(max(value, 0.01), 0.99), 4)
+
+
 class SupportDeskEnvManager:
     def __init__(self) -> None:
         self.episodes: dict[str, EpisodeState] = {}
@@ -187,7 +191,7 @@ class SupportDeskEnvManager:
             routing=routing,
             reply=reply_score,
             resolution=resolution,
-            total=min(total, 1.0),
+            total=_strict_score(total),
         )
 
 
